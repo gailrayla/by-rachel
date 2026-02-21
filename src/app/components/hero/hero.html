@@ -1,0 +1,50 @@
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__bg" aria-hidden="true">
+    <div class="hero__bg-shape hero__bg-shape--1"></div>
+    <div class="hero__bg-shape hero__bg-shape--2"></div>
+    <div class="hero__bg-shape hero__bg-shape--3"></div>
+  </div>
+
+  <div class="container hero__content">
+    <div class="hero__text">
+      <h1 id="hero-title">
+        Strategic branding, web design and marketing for small businesses ready to <em>grow.</em>
+      </h1>
+
+      <p class="hero__subtitle">
+        We help founders build clear positioning, elevated brands and high-converting websites — so your business doesn't just look good, it performs.
+      </p>
+
+      <div class="hero__actions">
+        <a href="#services" class="btn-primary" (click)="scrollTo($event, '#services')">
+          Work With Us
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+        <a href="mailto:team@byrachel.com.au" class="btn-secondary">
+          Enquire Here
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero__visual" aria-hidden="true">
+      <div class="hero__card-stack">
+        <div class="hero__card hero__card--1" #card
+          (click)="bringToFront(0)">
+          <div class="card-label">what we do</div>
+          <div class="card-title">Clarity. Design.<br>Direction.</div>
+        </div>
+        <div class="hero__card hero__card--2" #card
+          (click)="bringToFront(1)">
+          <div class="card-icon">✿</div>
+          <div class="card-text">A strategic partner,<br>not a faceless agency</div>
+        </div>
+        <div class="hero__card hero__card--3" #card
+          (click)="bringToFront(2)">
+          <div class="card-stat">100%</div>
+          <div class="card-desc">Intentional decisions, zero guesswork</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,83 @@
+.approach {
+  background: var(--olive-dark);
+  color: var(--cream);
+  position: relative;
+  overflow: hidden;
+}
+
+.approach__bg-text {
+  position: absolute;
+  font-family: 'Fraunces', serif;
+  font-size: clamp(8rem, 20vw, 20rem);
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.03);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+.approach__header {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto var(--space-2xl);
+  position: relative;
+
+  .eyebrow { color: var(--sage-light); }
+  h2 { color: var(--cream); }
+  h2 em { color: var(--sage-light); }
+}
+
+.approach__steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-lg);
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 24px;
+    left: calc(12.5% + var(--space-lg) / 2);
+    right: calc(12.5% + var(--space-lg) / 2);
+    height: 2px;
+    background: repeating-linear-gradient(90deg, rgba(212,217,148,0.3) 0, rgba(212,217,148,0.3) 8px, transparent 8px, transparent 16px);
+  }
+}
+
+.step {
+  text-align: center;
+  position: relative;
+
+  h3 { color: var(--cream); font-size: var(--text-xl); margin-bottom: var(--space-sm); }
+  p { color: rgba(255, 255, 255, 0.65); font-size: var(--text-sm); line-height: 1.7; max-width: 260px; margin: 0 auto; }
+}
+
+.step__number {
+  width: 48px;
+  height: 48px;
+  background: var(--sage-light);
+  color: var(--olive-dark);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  font-size: var(--text-lg);
+  margin: 0 auto var(--space-lg);
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 1024px) {
+  .approach__steps {
+    grid-template-columns: repeat(2, 1fr);
+    &::before { display: none; }
+  }
+}
+@media (max-width: 768px) {
+  .approach__steps { grid-template-columns: 1fr; gap: var(--space-xl); }
+}

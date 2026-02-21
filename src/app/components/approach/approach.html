@@ -1,0 +1,18 @@
+<section id="process" class="approach section-padding" aria-labelledby="approach-title">
+  <div class="container">
+    <div class="approach__header" appReveal>
+      <span class="eyebrow" style="text-align: center">how we work ✿</span>
+      <h2 id="approach-title">Our <em>Process</em></h2>
+    </div>
+
+    <div class="approach__steps" appReveal>
+      @for (step of steps; track step.num) {
+        <div class="step">
+          <div class="step__number">{{ step.num }}</div>
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.desc }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>

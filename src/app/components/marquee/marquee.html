@@ -1,0 +1,10 @@
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    @for (item of items; track item; let i = $index) {
+      <span class="marquee__item">{{ item }} <span class="marquee__dot"></span></span>
+    }
+    @for (item of items; track item; let i = $index) {
+      <span class="marquee__item">{{ item }} <span class="marquee__dot"></span></span>
+    }
+  </div>
+</div>

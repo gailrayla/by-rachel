@@ -1,0 +1,58 @@
+.about {
+  background: var(--rose-deep);
+  color: var(--cream);
+  position: relative;
+  overflow: hidden;
+}
+
+.about__inner {
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.about__content {
+  .eyebrow {
+    color: var(--sage-light);
+    margin-bottom: var(--space-lg);
+  }
+
+  h2 {
+    color: var(--cream);
+    font-size: var(--text-4xl);
+    line-height: 1.2;
+    margin-bottom: var(--space-2xl);
+
+    em {
+      color: var(--sage-light);
+    }
+  }
+}
+
+.about__text {
+  font-size: var(--text-lg);
+  color: rgba(255, 252, 248, 0.75);
+  line-height: 1.8;
+  margin-bottom: var(--space-md);
+
+  strong {
+    color: var(--cream);
+    font-weight: 600;
+  }
+}
+
+.about__divider {
+  width: 48px;
+  height: 1px;
+  background: var(--sage-light);
+  opacity: 0.4;
+  margin: var(--space-xl) auto;
+}
+
+.about__closer {
+  font-family: 'Homemade Apple', cursive;
+  font-size: var(--text-lg);
+  color: var(--sage-light);
+  margin-top: 0;
+  line-height: 1.8;
+}

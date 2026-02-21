@@ -1,0 +1,27 @@
+<section id="services" class="services section-padding" aria-labelledby="services-title">
+  <div class="container">
+    <div class="services__header" appReveal>
+      <span class="eyebrow" style="text-align:center">work with us ✿</span>
+      <h2 id="services-title">Strategic foundations for small businesses <em>ready to grow.</em></h2>
+      <p>We combine clarity, design and marketing into one cohesive direction.</p>
+    </div>
+
+    <div class="services__grid" role="list">
+      @for (service of services; track service.number) {
+        <article class="service-card" role="listitem" appReveal>
+          <div class="service-card__number" aria-hidden="true">{{ service.number }}</div>
+          <h3>{{ service.title }}</h3>
+          <p class="service-card__desc">{{ service.desc }}</p>
+          @if (service.items.length) {
+            <ul class="service-card__list">
+              @for (item of service.items; track item) {
+                <li>{{ item }}</li>
+              }
+            </ul>
+          }
+          <p class="service-card__tagline">{{ service.tagline }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>

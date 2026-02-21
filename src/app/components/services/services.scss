@@ -1,0 +1,106 @@
+.services {
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--rose-soft), transparent);
+  }
+}
+
+.services__header {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto var(--space-2xl);
+
+  p {
+    font-size: var(--text-lg);
+    color: var(--text-muted);
+    margin-top: var(--space-md);
+  }
+}
+
+.services__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+}
+
+.service-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl) var(--space-lg);
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--duration-base) var(--ease-out), box-shadow var(--duration-base) var(--ease-out);
+  border: 1px solid rgba(137, 57, 65, 0.06);
+  display: flex;
+  flex-direction: column;
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 48px rgba(42, 26, 28, 0.08);
+  }
+
+  h3 { font-size: var(--text-xl); margin-bottom: var(--space-sm); }
+}
+
+.service-card__number {
+  font-family: 'Fraunces', serif;
+  font-size: var(--text-5xl);
+  font-weight: 800;
+  color: var(--rose-deep);
+  opacity: 0.08;
+  position: absolute;
+  top: var(--space-sm);
+  right: var(--space-md);
+  line-height: 1;
+}
+
+.service-card__desc {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+.service-card__list {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-md) 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  li {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    padding-left: var(--space-md);
+    position: relative;
+
+    &::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--rose-deep);
+      opacity: 0.5;
+    }
+  }
+}
+
+.service-card__tagline {
+  font-family: 'Homemade Apple', cursive;
+  font-size: var(--text-xs);
+  color: var(--rose-deep);
+  margin-top: auto;
+  padding-top: var(--space-md);
+}
+
+@media (max-width: 1024px) {
+  .services__grid { grid-template-columns: 1fr; max-width: 560px; margin: 0 auto; }
+}

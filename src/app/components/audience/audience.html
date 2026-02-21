@@ -1,0 +1,23 @@
+<section class="audience section-padding" aria-labelledby="audience-title">
+  <div class="container audience__inner">
+    <div class="audience__content" appReveal>
+      <span class="eyebrow">sound familiar? ✿</span>
+      <h2 id="audience-title">Feeling stuck in your <em>marketing?</em></h2>
+      <p class="audience__text">
+        Small businesses don't struggle because they lack effort. They struggle because they lack clarity.
+      </p>
+      <p class="audience__lead">You might be:</p>
+      <ul class="audience__list" role="list">
+        @for (item of painPoints; track item) {
+          <li>
+            <div class="audience__list-icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" width="14" height="14"><path d="M3 8.5l3.5 3.5L13 5"/></svg>
+            </div>
+            <span>{{ item }}</span>
+          </li>
+        }
+      </ul>
+      <p class="audience__closer">That's where we come in.</p>
+    </div>
+  </div>
+</section>

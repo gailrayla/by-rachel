@@ -1,0 +1,37 @@
+.marquee {
+  background: var(--rose-deep);
+  padding: var(--space-md) 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.marquee__track {
+  display: flex;
+  gap: var(--space-xl);
+  animation: marquee 30s linear infinite;
+  width: max-content;
+}
+
+.marquee__item {
+  font-family: 'Fraunces', serif;
+  font-size: var(--text-lg);
+  color: var(--white);
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: var(--space-xl);
+  font-style: italic;
+}
+
+.marquee__dot {
+  width: 8px;
+  height: 8px;
+  background: var(--sage-light);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}

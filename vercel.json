@@ -1,0 +1,5 @@
+{
+  "buildCommand": "ng build",
+  "outputDirectory": "dist/by-rachel/browser",
+  "framework": "angular"
+}

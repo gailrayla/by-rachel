@@ -1,0 +1,34 @@
+<nav
+  class="nav"
+  [class.scrolled]="isScrolled"
+  [class.mobile-open]="isMobileOpen"
+  role="navigation"
+  aria-label="Main navigation"
+>
+  <div class="container nav__inner">
+    <a href="#" class="nav__logo" aria-label="By Rachel — Home" (click)="scrollTo($event, '#main-content')">
+      <span class="nav__logo-by">by</span> rachel
+    </a>
+
+    <ul class="nav__links" [class.nav__links--open]="isMobileOpen" role="list">
+      <li><a href="#services" class="nav__link" (click)="scrollTo($event, '#services')">Services</a></li>
+      <li><a href="#about" class="nav__link" (click)="scrollTo($event, '#about')">About</a></li>
+      <li><a href="#process" class="nav__link" (click)="scrollTo($event, '#process')">Process</a></li>
+      <li>
+        <a href="mailto:team@byrachel.com.au" class="nav__cta">Enquire</a>
+      </li>
+    </ul>
+
+    <button
+      class="nav__toggle"
+      (click)="toggleMobile()"
+      [attr.aria-expanded]="isMobileOpen"
+      aria-controls="mobile-nav"
+      aria-label="Toggle navigation menu"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</nav>
