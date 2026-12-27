@@ -1,58 +1,23 @@
+section { background: var(--blush); }
+
 .about {
-  background: var(--rose-deep);
-  color: var(--cream);
-  position: relative;
-  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(28px, 6vw, 80px);
+  align-items: center;
 }
 
-.about__inner {
-  max-width: 720px;
-  margin: 0 auto;
-  text-align: center;
+img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 30%;
+  border-radius: 18px;
 }
 
-.about__content {
-  .eyebrow {
-    color: var(--sage-light);
-    margin-bottom: var(--space-lg);
-  }
+h2 { margin-bottom: 20px; }
+h2 ~ p + p { margin-top: 14px; }
 
-  h2 {
-    color: var(--cream);
-    font-size: var(--text-4xl);
-    line-height: 1.2;
-    margin-bottom: var(--space-2xl);
-
-    em {
-      color: var(--sage-light);
-    }
-  }
-}
-
-.about__text {
-  font-size: var(--text-lg);
-  color: rgba(255, 252, 248, 0.75);
-  line-height: 1.8;
-  margin-bottom: var(--space-md);
-
-  strong {
-    color: var(--cream);
-    font-weight: 600;
-  }
-}
-
-.about__divider {
-  width: 48px;
-  height: 1px;
-  background: var(--sage-light);
-  opacity: 0.4;
-  margin: var(--space-xl) auto;
-}
-
-.about__closer {
-  font-family: 'Homemade Apple', cursive;
-  font-size: var(--text-lg);
-  color: var(--sage-light);
-  margin-top: 0;
-  line-height: 1.8;
+@media (max-width: 760px) {
+  .about { grid-template-columns: minmax(0, 1fr); }
 }

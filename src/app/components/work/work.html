@@ -1,0 +1,56 @@
+<section id="work" class="section-padding" aria-labelledby="work-title">
+  <div class="container">
+    <div class="head">
+      <p class="eyebrow">the work</p>
+      <h2 id="work-title">Recent <em>content</em></h2>
+    </div>
+
+    @for (category of categories; track category.name) {
+      <div class="category">
+        <h3>{{ category.name }}</h3>
+        <div class="grid">
+          @for (video of category.videos; track video.file) {
+            <figure>
+              <div class="frame">
+                @if (playing() === video.file) {
+                  <video
+                    #player
+                    controls
+                    autoplay
+                    playsinline
+                    [src]="'videos/' + video.file + '.mp4'"
+                    [poster]="'images/' + video.file + '-poster.jpg'"
+                    [attr.aria-label]="video.title + ', ' + video.kind"
+                  ></video>
+                } @else {
+                  <button
+                    type="button"
+                    [attr.aria-label]="'Play video: ' + video.title + ', ' + video.kind"
+                    (click)="playing.set(video.file)"
+                  >
+                    <img loading="lazy" [src]="'images/' + video.file + '-poster.jpg'" alt="" />
+                    <span class="play"></span>
+                  </button>
+                }
+              </div>
+              <figcaption>
+                <span class="title">{{ video.title }}</span>
+                <span class="kind">{{ video.kind }}</span>
+              </figcaption>
+            </figure>
+          }
+        </div>
+      </div>
+    }
+
+    <div class="category">
+      <h3>UGC Photography</h3>
+      <div class="stills">
+        @for (photo of photos; track photo.src) {
+          <img loading="lazy" [src]="photo.src" [alt]="photo.alt" />
+        }
+      </div>
+      <p class="note">IKEA has asked to feature some of my photography on their website.</p>
+    </div>
+  </div>
+</section>

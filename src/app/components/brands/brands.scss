@@ -1,0 +1,29 @@
+.brands {
+  background: #fff;
+  border-block: 1px solid var(--line);
+  padding-block: 30px;
+}
+
+.brands__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 40px;
+}
+
+h2 {
+  flex-basis: 100%;
+  font: 600 0.8rem/1.65 var(--body);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+img {
+  height: 54px;
+  width: auto;
+  max-width: 150px;
+  object-fit: contain;
+
+  &.mid { height: 36px; }
+  &.wide { height: 26px; }
+}
