@@ -1,13 +1,35 @@
-<section id="contact" class="contact section-padding" aria-labelledby="contact-title">
-  <div class="container">
-    <div class="contact__inner" appReveal>
-      <div class="contact__content">
-        <h2 id="contact-title">If you're ready to build a brand with direction — not guesswork — <em>let's start the conversation.</em></h2>
-        <a href="mailto:team@byrachel.com.au" class="btn-primary btn-primary--lg">
-          Enquire Here
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-        </a>
+<section id="contact" class="section-padding" aria-labelledby="contact-title">
+  <div class="container contact">
+    <div>
+      <p class="eyebrow">say hello</p>
+      <h2 id="contact-title">Let’s create something that <em>connects.</em></h2>
+      <div class="actions">
+        <a class="btn solid" [href]="'mailto:' + email">Email me</a>
+        <a class="btn" [href]="instagramUrl">Instagram</a>
       </div>
+      <p class="offer">
+        UGC video &middot; Lifestyle &amp; product photography &middot; Creator partnerships
+      </p>
     </div>
+
+    <dl class="details">
+      <div>
+        <dt>Email</dt>
+        <dd>
+          <span #address class="address">{{ email }}</span>
+          <button type="button" (click)="copyEmail(address)" aria-live="polite">
+            {{ copied() ? 'Copied' : 'Copy' }}
+          </button>
+        </dd>
+      </div>
+      <div>
+        <dt>Instagram</dt>
+        <dd><a [href]="instagramUrl">{{ instagramHandle }}</a></dd>
+      </div>
+      <div>
+        <dt>Location</dt>
+        <dd>Thirroul, NSW, Australia</dd>
+      </div>
+    </dl>
   </div>
 </section>

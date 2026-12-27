@@ -1,0 +1,8 @@
+<section class="brands" aria-labelledby="brands-title">
+  <div class="container brands__inner">
+    <h2 id="brands-title">Trusted by</h2>
+    @for (brand of brands; track brand.name) {
+      <img [class]="brand.size" [src]="brand.logo" [alt]="brand.name" />
+    }
+  </div>
+</section>
