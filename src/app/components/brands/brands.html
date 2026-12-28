@@ -1,8 +1,14 @@
 <section class="brands" aria-labelledby="brands-title">
-  <div class="container brands__inner">
-    <h2 id="brands-title">Trusted by</h2>
+  <div class="container">
+    <h2 id="brands-title">Trusted <em>by</em></h2>
+    <div class="logos">
     @for (brand of brands; track brand.name) {
       <img [class]="brand.size" [src]="brand.logo" [alt]="brand.name" />
     }
+    </div>
+    <p class="highlight">
+      <span aria-hidden="true">&#10047;</span>
+      <span><strong>IKEA has asked to feature my photography</strong> on its website.</span>
+    </p>
   </div>
 </section>

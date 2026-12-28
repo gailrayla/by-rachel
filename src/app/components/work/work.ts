@@ -1,23 +1,34 @@
-import { Component, ElementRef, effect, signal, viewChild } from '@angular/core';
+import { Component, ElementRef, signal, viewChildren } from '@angular/core';
 import { CATEGORIES, PHOTOS } from '../../portfolio';
+import { VideoCardComponent, stopVideos } from '../video-card/video-card';
 
 @Component({
   selector: 'app-work',
   standalone: true,
+  imports: [VideoCardComponent],
   templateUrl: './work.html',
   styleUrl: './work.scss',
 })
 export class WorkComponent {
   readonly categories = CATEGORIES;
   readonly photos = PHOTOS;
+  readonly tabs = [...CATEGORIES.map((c) => c.name), 'Photography'];
+  readonly selected = signal(0);
 
-  /** File name of the open video. Only one plays at a time. */
-  readonly playing = signal<string | null>(null);
+  private readonly tabButtons = viewChildren<ElementRef<HTMLButtonElement>>('tab');
 
-  private readonly player = viewChild<ElementRef<HTMLVideoElement>>('player');
+  select(index: number): void {
+    stopVideos();
+    this.selected.set(index);
+  }
 
-  constructor() {
-    // The play button is replaced by the video, so hand keyboard focus over to it.
-    effect(() => this.player()?.nativeElement.focus({ preventScroll: true }));
+  onKey(event: KeyboardEvent): void {
+    const last = this.tabs.length - 1;
+    const i = this.selected();
+    const next = { ArrowRight: i === last ? 0 : i + 1, ArrowLeft: i === 0 ? last : i - 1, Home: 0, End: last }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    this.select(next);
+    this.tabButtons()[next].nativeElement.focus();
   }
 }

@@ -1,0 +1,22 @@
+section { background: #eef0d4; }
+
+.marathon {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 32px clamp(28px, 6vw, 80px);
+  align-items: center;
+}
+
+h2 { margin-bottom: 20px; }
+p + p { margin-top: 14px; }
+.text-link { display: inline-block; margin-top: 22px; }
+
+.clips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 760px) {
+  .marathon { grid-template-columns: minmax(0, 1fr); }
+}

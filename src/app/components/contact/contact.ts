@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core';
-import { EMAIL, INSTAGRAM_HANDLE, INSTAGRAM_URL } from '../../portfolio';
+import { EMAIL, ENQUIRY_URL, INSTAGRAM_HANDLE, INSTAGRAM_URL } from '../../portfolio';
 
 @Component({
   selector: 'app-contact',
@@ -9,6 +9,7 @@ import { EMAIL, INSTAGRAM_HANDLE, INSTAGRAM_URL } from '../../portfolio';
 })
 export class ContactComponent {
   readonly email = EMAIL;
+  readonly enquiry = ENQUIRY_URL;
   readonly instagramHandle = INSTAGRAM_HANDLE;
   readonly instagramUrl = INSTAGRAM_URL;
   readonly copied = signal(false);

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://byrachel.com.au/sitemap.xml

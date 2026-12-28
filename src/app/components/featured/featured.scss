@@ -1,0 +1,23 @@
+.intro { margin: 14px 0 30px; color: var(--muted); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px 28px;
+  align-items: start;
+}
+
+.why {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.cta { margin-top: 36px; }
+.hint { display: none; margin: -16px 0 10px; }
+
+@media (max-width: 760px) {
+  .hint { display: block; }
+}

@@ -1,29 +1,45 @@
 .brands {
   background: #fff;
   border-block: 1px solid var(--line);
-  padding-block: 30px;
-}
-
-.brands__inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 18px 40px;
+  padding-block: clamp(40px, 6vw, 64px);
+  text-align: center;
 }
 
 h2 {
-  flex-basis: 100%;
-  font: 600 0.8rem/1.65 var(--body);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: clamp(1.8rem, 3.4vw, 2.3rem);
+  margin-bottom: 30px;
+}
+
+.logos {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 30px 24px;
+  place-items: center;
 }
 
 img {
-  height: 54px;
+  height: 62px;
   width: auto;
-  max-width: 150px;
+  max-width: 100%;
   object-fit: contain;
 
-  &.mid { height: 36px; }
-  &.wide { height: 26px; }
+  &.mid { height: 42px; }
+  &.wide { height: 30px; }
+}
+
+.highlight {
+  display: inline-flex;
+  gap: 10px;
+  max-width: none;
+  margin-top: 36px;
+  padding: 14px 24px;
+  border-radius: 16px;
+  background: var(--blush);
+  color: var(--wine);
+  text-align: left;
+}
+
+@media (max-width: 760px) {
+  .logos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 16px; }
+  img { height: 50px; &.mid { height: 34px; } &.wide { height: 22px; } }
 }

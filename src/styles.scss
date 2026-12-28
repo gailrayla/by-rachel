@@ -105,6 +105,36 @@ h2 { font-size: clamp(2rem, 4.4vw, 3rem); }
   &.solid:hover { background: var(--olive); border-color: var(--olive); }
 }
 
+.note { color: var(--muted); font-size: 0.95rem; }
+
+.text-link {
+  color: var(--wine);
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
+section[id] { scroll-margin-top: 12px; }
+
+// On phones, long sets become a swipe row instead of a tall stack.
+@media (max-width: 760px) {
+  .swipe {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-columns: none !important;
+    grid-auto-columns: 68%;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 20px;
+    margin-inline: -20px;
+    padding: 4px 20px 14px;
+
+    > * { scroll-snap-align: start; }
+  }
+
+  .btn { min-height: 48px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .btn { transition: none; }
