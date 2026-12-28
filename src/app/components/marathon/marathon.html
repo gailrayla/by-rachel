@@ -1,0 +1,22 @@
+<section id="marathon" class="section-padding" aria-labelledby="marathon-title">
+  <div class="container marathon">
+    <div>
+      <p class="eyebrow">an ongoing story</p>
+      <h2 id="marathon-title">The road to <em>Sydney Marathon 2027</em></h2>
+      <p>
+        Training around two kids and a business makes for a story with real chapters: early runs,
+        slow progress, recovery days, race travel and everything in between.
+      </p>
+      <p>
+        For brands in running, wellness, activewear, travel and lifestyle, it’s a natural place to
+        show up over time, in use and in context.
+      </p>
+      <a class="text-link" [href]="enquiry">Partner on the journey</a>
+    </div>
+    <div class="clips">
+      @for (clip of clips; track clip.file) {
+        <app-video-card [video]="clip" />
+      }
+    </div>
+  </div>
+</section>

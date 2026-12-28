@@ -1,0 +1,41 @@
+<figure>
+  <div class="frame">
+    @if (open()) {
+      <video
+        #player
+        controls
+        playsinline
+        preload="metadata"
+        [src]="'videos/' + video().file + '.mp4'"
+        [poster]="'images/' + video().file + '-poster.webp'"
+        [attr.aria-label]="video().title + ', ' + video().kind"
+        (error)="failed.set(true)"
+      ></video>
+    } @else {
+      <button type="button" [attr.aria-label]="'Play video: ' + video().title + ', ' + video().kind" (click)="play()">
+        <img
+          loading="lazy"
+          decoding="async"
+          width="540"
+          height="960"
+          [src]="'images/' + video().file + '-poster.webp'"
+          alt=""
+        />
+        <span class="play"></span>
+      </button>
+    }
+  </div>
+  <figcaption>
+    @if (label()) {
+      <span class="label">{{ label() }}</span>
+    }
+    <span class="title">{{ video().title }}</span>
+    @if (!label()) {
+      <span class="kind">{{ video().kind }}</span>
+    }
+    <ng-content />
+    @if (failed()) {
+      <span class="kind" role="alert">This video didn’t load. <a [href]="'videos/' + video().file + '.mp4'">Open it directly</a></span>
+    }
+  </figcaption>
+</figure>

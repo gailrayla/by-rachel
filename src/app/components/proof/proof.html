@@ -1,0 +1,28 @@
+@if (testimonials.length || results.length) {
+  <section class="section-padding" aria-labelledby="proof-title">
+    <div class="container">
+      <p class="eyebrow">kind words</p>
+      <h2 id="proof-title">Partners <em>and</em> results</h2>
+      @if (results.length) {
+        <dl>
+          @for (r of results; track $index) {
+            <div>
+              <dt>{{ r.brand }}: {{ r.label }}</dt>
+              <dd>{{ r.figure }}</dd>
+            </div>
+          }
+        </dl>
+      }
+      @if (testimonials.length) {
+        <div class="quotes">
+          @for (t of testimonials; track $index) {
+            <figure>
+              <blockquote>{{ t.quote }}</blockquote>
+              <figcaption>{{ t.name }}, {{ t.role }}</figcaption>
+            </figure>
+          }
+        </div>
+      }
+    </div>
+  </section>
+}

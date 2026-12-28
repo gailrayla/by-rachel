@@ -1,0 +1,16 @@
+<section id="work" class="section-padding" aria-labelledby="featured-title">
+  <div class="container">
+    <p class="eyebrow">selected projects</p>
+    <h2 id="featured-title">Featured <em>work</em></h2>
+    <p class="intro">Six formats, each with a clear job: stop the scroll, explain, build trust or prompt action.</p>
+    <p class="note hint">Swipe to see all six &rarr;</p>
+    <div class="grid swipe">
+      @for (item of featured; track item.file) {
+        <app-video-card [video]="item" [label]="item.format">
+          <span class="why">{{ item.why }}</span>
+        </app-video-card>
+      }
+    </div>
+    <p class="cta">Have a product in mind? <a class="text-link" [href]="enquiry">Tell me about your brief</a></p>
+  </div>
+</section>

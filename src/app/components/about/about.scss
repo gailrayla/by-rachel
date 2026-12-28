@@ -17,6 +17,7 @@ img {
 
 h2 { margin-bottom: 20px; }
 h2 ~ p + p { margin-top: 14px; }
+h2 ~ .pull { margin-top: 22px; font: italic 400 1.3rem/1.4 var(--display); color: var(--wine); }
 
 @media (max-width: 760px) {
   .about { grid-template-columns: minmax(0, 1fr); }

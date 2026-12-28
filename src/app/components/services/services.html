@@ -1,0 +1,18 @@
+<section id="services" class="section-padding" aria-labelledby="services-title">
+  <div class="container">
+    <p class="eyebrow">how I can help</p>
+    <h2 id="services-title">UGC video production <em>and more</em></h2>
+    <p class="intro">Every piece starts with your audience and objective, then finds the real-life story that fits.</p>
+    <ul>
+      @for (s of services; track s.name) {
+        <li>
+          <h3>{{ s.name }}</h3>
+          <p>{{ s.text }}</p>
+        </li>
+      }
+    </ul>
+    <div class="actions">
+      <a class="btn solid" [href]="enquiry">Enquire about a project</a>
+    </div>
+  </div>
+</section>

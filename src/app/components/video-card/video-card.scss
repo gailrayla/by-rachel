@@ -1,0 +1,82 @@
+:host { display: block; min-width: 0; }
+
+.frame {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  background: var(--blush);
+  overflow: hidden;
+  border-radius: 14px;
+
+  video,
+  button,
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  video { background: #000; }
+
+  button {
+    border: 0;
+    padding: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  // The frame clips anything outside it, so draw the focus ring inside.
+  :focus-visible {
+    outline-offset: -4px;
+    border-radius: 14px;
+  }
+}
+
+.play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 54px;
+  height: 54px;
+  margin: -27px 0 0 -27px;
+  border-radius: 50%;
+  background: rgba(249, 246, 241, 0.93);
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 21px;
+    top: 16px;
+    border-left: 14px solid var(--wine);
+    border-top: 11px solid transparent;
+    border-bottom: 11px solid transparent;
+  }
+}
+
+figcaption {
+  padding-top: 10px;
+  line-height: 1.35;
+}
+
+.title {
+  display: block;
+  font: 500 1.08rem/1.25 var(--display);
+}
+
+.kind {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--olive);
+}

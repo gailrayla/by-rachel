@@ -1,53 +1,39 @@
-<section id="work" class="section-padding" aria-labelledby="work-title">
+<section id="library" class="section-padding" aria-labelledby="library-title">
   <div class="container">
-    <div class="head">
-      <p class="eyebrow">the work</p>
-      <h2 id="work-title">Recent <em>content</em></h2>
+    <p class="eyebrow">the library</p>
+    <h2 id="library-title">Browse by <em>category</em></h2>
+
+    <div class="tabs" role="tablist" aria-label="Content categories" (keydown)="onKey($event)">
+      @for (name of tabs; track name) {
+        <button
+          #tab
+          type="button"
+          role="tab"
+          [id]="'tab-' + $index"
+          [attr.aria-controls]="'panel-' + $index"
+          [attr.aria-selected]="selected() === $index"
+          [tabindex]="selected() === $index ? 0 : -1"
+          (click)="select($index)"
+        >
+          {{ name }}
+        </button>
+      }
     </div>
 
     @for (category of categories; track category.name) {
-      <div class="category">
-        <h3>{{ category.name }}</h3>
-        <div class="grid">
+      <div role="tabpanel" [id]="'panel-' + $index" [attr.aria-labelledby]="'tab-' + $index" [hidden]="selected() !== $index">
+        <div class="grid swipe">
           @for (video of category.videos; track video.file) {
-            <figure>
-              <div class="frame">
-                @if (playing() === video.file) {
-                  <video
-                    #player
-                    controls
-                    autoplay
-                    playsinline
-                    [src]="'videos/' + video.file + '.mp4'"
-                    [poster]="'images/' + video.file + '-poster.jpg'"
-                    [attr.aria-label]="video.title + ', ' + video.kind"
-                  ></video>
-                } @else {
-                  <button
-                    type="button"
-                    [attr.aria-label]="'Play video: ' + video.title + ', ' + video.kind"
-                    (click)="playing.set(video.file)"
-                  >
-                    <img loading="lazy" [src]="'images/' + video.file + '-poster.jpg'" alt="" />
-                    <span class="play"></span>
-                  </button>
-                }
-              </div>
-              <figcaption>
-                <span class="title">{{ video.title }}</span>
-                <span class="kind">{{ video.kind }}</span>
-              </figcaption>
-            </figure>
+            <app-video-card [video]="video" />
           }
         </div>
       </div>
     }
 
-    <div class="category">
-      <h3>UGC Photography</h3>
-      <div class="stills">
+    <div role="tabpanel" [id]="'panel-' + categories.length" [attr.aria-labelledby]="'tab-' + categories.length" [hidden]="selected() !== categories.length">
+      <div class="stills swipe">
         @for (photo of photos; track photo.src) {
-          <img loading="lazy" [src]="photo.src" [alt]="photo.alt" />
+          <img loading="lazy" decoding="async" [src]="photo.src" [alt]="photo.alt" />
         }
       </div>
       <p class="note">IKEA has asked to feature some of my photography on their website.</p>
